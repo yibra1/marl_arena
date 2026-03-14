@@ -6,6 +6,7 @@ def main():
     print("Starting MARL arena...")
     print("Environment loading...")
 
+
     world = World(width=10,height=10,max_steps=20)
 
     hunter_1 = Hunter(name="hunter_1")
