@@ -29,6 +29,7 @@ class World:
 
         print("\n=== WORLD RESET ===")
         self.print_state()
+        self.render_grid()
 
     def move_agent(self, agent: Agent, dx: int, dy: int) -> None:
         new_x = max(0, min(self.width - 1, agent.position.x + dx))
@@ -45,6 +46,7 @@ class World:
             print(f"{agent.name} moves to ({agent.position.x}, {agent.position.y})")
 
         self.print_state()
+        self.render_grid()
 
         if self.is_hider_captured():
             print("\nHider captured! Hunters win.")
@@ -81,6 +83,20 @@ class World:
     def print_state(self) -> None:
         for agent in self.agents:
             print(agent)
+
+    def render_grid(self) -> None:
+        grid = [["." for _ in range(self.width)] for _ in range(self.height)]
+
+        for agent in self.agents:
+            x = agent.position.x
+            y = agent.position.y
+
+            symbol = "H" if agent.role == "hunter" else "E"
+            grid[y][x] = symbol
+
+        print("\nGrid:")
+        for row in grid:
+            print(" ".join(row))
 
     def run(self) -> None:
         self.reset()
